@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-sun: #ff7a00;
+  --color-cream: #f6f5f2;
+  --color-soft: #f2f2f2;
+  --color-line: #ececec;
+
+  --font-sans: "Kanit", sans-serif;
+  --font-display: "Prompt", sans-serif;
+
+}
+
+@keyframes zoom-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.zoom-pulse {
+  animation: zoom-pulse 8s ease-in-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@keyframes fade-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-from-left.is-visible {
+  animation: fade-left 0.45s ease-out both;
+}
+
+.reveal-from-right.is-visible {
+  animation: fade-right 0.45s ease-out both;
+}
+
+@keyframes hero-in {
+  0% {
+    opacity: 0;
+    transform: translateX(22px);
+    text-shadow: none;
+  }
+  45% {
+    text-shadow:
+      0 0 40px rgba(255, 255, 255, 0.7),
+      0 0 90px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: none;
+  }
+}
+
+.animate-hero-in {
+  animation: hero-in 0.85s 0.1s ease-out both;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbar utility (used in bottom sheet category tabs) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* On mobile: left/right reveals use fade-up to avoid horizontal overflow */
+@media (max-width: 640px) {
+  .reveal-from-left.is-visible,
+  .reveal-from-right.is-visible {
+    animation: fade-up 0.4s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

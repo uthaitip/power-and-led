@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Monocrystalline Silicon Solar Cells",
+    "category": "Solar Cell",
+    "image": "/products/Monocrystalline Silicon Solar Cells.jpg",
+    "href": "#"
+  },
+  {
+    "id": 2,
+    "name": "Polycrystalline Silicon Solar Cells",
+    "category": "Solar Cell",
+    "image": "/products/Polycrystalline Silicon Solar Cells.png",
+    "href": "#"
+  },
+  {
+    "id": 3,
+    "name": "Thin Film Solar Cells",
+    "category": "Solar Cell",
+    "image": "/products/Thin Film Solar Cells.png",
+    "href": "#"
+  },
+  {
+    "id": 4,
+    "name": "Huawei Inverter",
+    "category": "Inverter",
+    "image": "/products/Huawei Inverter.jpg",
+    "href": "#"
+  }
+]
